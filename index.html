@@ -6,265 +6,436 @@
 <title>Prabowo Prabowo — Websites, Telegram Bots, Automation & Smart Contracts, Shipped in Days</title>
 <meta name="description" content="Freelance developer in Singapore. Landing pages, dashboards, Telegram bots, automation scripts and Solidity smart contracts — fixed price up front, delivered in days, paid in crypto or bank transfer.">
 <style>
-  :root{--bg:#0b111d;--card:#131d2e;--card2:#0f1727;--line:#22314a;--text:#e9eff8;--muted:#9db1c9;--accent:#38bdf8;--accent2:#7dd3fc;--green:#34d399;--amber:#fbbf24}
+  :root{
+    --bg:#f6f8fb; --surface:#ffffff; --ink:#0f1c2e; --muted:#41536a; --faint:#5b6f86;
+    --line:#dbe4ef; --accent:#0369a1; --accent-bright:#0284c7; --accent-soft:#e0f2fe;
+    --green:#047857; --green-soft:#d1fae5; --amber:#b45309; --navy:#0b1f35;
+    --shadow:0 1px 2px rgba(15,28,46,.05),0 8px 24px -12px rgba(15,28,46,.14);
+    --radius:16px;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
-  .wrap{max-width:920px;margin:0 auto;padding:44px 18px 64px}
-  .avatar{width:76px;height:76px;border-radius:50%;border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:700;color:var(--accent2);background:var(--card);margin-bottom:18px}
-  h1{font-size:clamp(27px,6vw,38px);line-height:1.18;letter-spacing:-.5px}
-  h1 .hl{color:var(--accent2)}
-  .tag{color:var(--muted);font-size:17px;margin:12px 0 20px;max-width:660px}
-  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
-  .btn-main{background:var(--accent);color:#06202f}
-  .btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
-  .pills{display:flex;gap:8px;flex-wrap:wrap}
-  .pill{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card2)}
-  .pill b{color:var(--green);font-weight:600}
-  h2{font-size:23px;margin:48px 0 6px;letter-spacing:-.3px}
-  .sub{color:var(--muted);font-size:15px;margin-bottom:18px;max-width:640px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px;display:flex;flex-direction:column}
-  .card h3{font-size:16.5px;margin-bottom:6px}
-  .card p{color:var(--muted);font-size:14px}
-  .card ul{list-style:none;margin:10px 0 0}
-  .card li{color:var(--muted);font-size:13.5px;padding:2.5px 0 2.5px 18px;position:relative}
-  .card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
-  .price{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline}
-  .price .from{color:var(--accent2);font-weight:700;font-size:16px}
-  .price .time{color:var(--muted);font-size:12.5px}
-  /* visual mockups */
-  .viz{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;font-size:12.5px}
-  .flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .node{background:#182740;border:1px solid var(--line);border-radius:8px;padding:6px 9px;color:var(--text);white-space:nowrap}
-  .node.hot{border-color:var(--accent);color:var(--accent2)}
-  .node.ok{border-color:var(--green);color:var(--green)}
-  .arrow{color:var(--muted)}
-  .flow-note{color:var(--muted);margin-top:9px;font-size:12px}
-  .bars{display:flex;align-items:flex-end;gap:5px;height:56px;margin:6px 0 4px}
-  .bar{flex:1;background:linear-gradient(180deg,var(--accent),#1d4ed8);border-radius:3px 3px 0 0;min-height:6px}
-  .bar.neg{background:linear-gradient(180deg,#f87171,#991b1b)}
-  .viz-row{display:flex;justify-content:space-between;color:var(--muted);padding:3px 0;border-top:1px dashed var(--line)}
-  .viz-row b{color:var(--text);font-weight:600}
-  .up{color:var(--green)} .down{color:#f87171}
-  .stream{height:10px;background:#182740;border-radius:99px;overflow:hidden;margin:8px 0 6px}
-  .stream i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:99px}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--accent-bright);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,248,251,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16.5px;margin-right:auto}
+  .logo-mark{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#7dd3fc;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;letter-spacing:.5px}
+  .nav nav{display:flex;gap:4px}
+  .nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:8px}
+  .nav nav a:hover{color:var(--ink);background:#eaf0f7}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:700;font-size:15.5px;text-decoration:none;line-height:1.2}
+  .btn-main{background:var(--accent);color:#fff;box-shadow:0 6px 16px -6px rgba(3,105,161,.55)}
+  .btn-main:hover{background:#075985}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-nav{padding:9px 16px;font-size:14.5px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(34px,5.4vw,52px);line-height:1.12;letter-spacing:-1px;font-weight:800}
+  h1 .hl{color:var(--accent)}
+  .lede{font-size:18.5px;color:var(--muted);margin:20px 0 28px;max-width:560px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .proof-strip{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+  .stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.5px}
+  .stat span{font-size:13.5px;color:var(--faint);font-weight:600}
+
   /* mock telegram chat */
-  .chat{background:#0e1621;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px}
-  .chat-head{display:flex;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:10px}
-  .chat-ava{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#06202f;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
-  .chat-head b{font-size:13.5px;display:block;line-height:1.2}
-  .chat-head span{font-size:11.5px;color:var(--accent2)}
-  .msg{max-width:86%;padding:8px 11px;border-radius:12px;font-size:13px;margin:6px 0;line-height:1.45}
-  .msg.me{background:#2b5278;margin-left:auto;border-bottom-right-radius:4px}
-  .msg.bot{background:#182533;border-bottom-left-radius:4px}
-  .msg.sys{background:transparent;color:var(--amber);font-size:11.5px;text-align:center;max-width:100%;padding:2px}
-  .kbd{display:flex;gap:6px;margin-top:7px}
-  .kbd span{flex:1;text-align:center;background:#243447;border-radius:8px;padding:6px 4px;font-size:12px;color:var(--accent2)}
-  .badges{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 2px}
-  .badge{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted)}
-  .badge.ok{color:var(--green);border-color:#14532d;background:#0c2318}
-  .badge.live{color:#06202f;background:var(--green);border-color:var(--green)}
-  .links{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap}
-  .links a{color:var(--accent);text-decoration:none;font-size:14px;font-weight:600}
+  .phone{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px;max-width:420px;margin:0 auto;width:100%}
+  .chat-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .chat-ava{width:40px;height:40px;border-radius:50%;background:var(--accent-bright);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .chat-head b{font-size:15.5px;display:block;line-height:1.25}
+  .chat-head span{font-size:13px;color:var(--accent);font-weight:600}
+  .msg{max-width:88%;padding:9px 13px;border-radius:14px;font-size:14.5px;margin:7px 0;line-height:1.5}
+  .msg.me{background:#dbeafe;margin-left:auto;border-bottom-right-radius:5px}
+  .msg.bot{background:#eef3f9;border-bottom-left-radius:5px}
+  .msg.sys{background:transparent;color:var(--amber);font-size:12.5px;font-weight:600;text-align:center;max-width:100%;padding:3px}
+  .kbd{display:flex;gap:6px;margin-top:9px}
+  .kbd span{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 4px;font-size:13px;font-weight:600;color:var(--accent)}
+  .phone-cap{text-align:center;font-size:13px;color:var(--faint);font-weight:600;margin-top:12px}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0}
+  .sec-head{max-width:680px;margin-bottom:32px}
+  .sec-head .eyebrow{margin-bottom:12px}
+  h2{font-size:clamp(27px,4vw,36px);letter-spacing:-.7px;line-height:1.18;font-weight:800}
+  .sec-head p{color:var(--muted);font-size:17px;margin-top:10px}
+
+  .grid-services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .svc-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+  .i-blue{background:var(--accent-soft)} .i-green{background:var(--green-soft)}
+  .i-amber{background:#fef3c7} .i-violet{background:#ede9fe}
+  .svc h3{font-size:17.5px;margin-bottom:7px;letter-spacing:-.2px}
+  .svc>p{color:var(--muted);font-size:14.5px}
+  .svc ul{list-style:none;margin:14px 0 18px}
+  .svc li{color:var(--muted);font-size:14px;padding:3px 0 3px 20px;position:relative}
+  .svc li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .svc-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+  .svc-foot .from{font-size:19px;font-weight:800}
+  .svc-foot .from small{font-size:12.5px;color:var(--faint);font-weight:600;display:block}
+  .svc-foot .time{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+
+  /* work */
+  .grid-work{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .work{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .work.feature{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .viz{padding:26px;display:flex;flex-direction:column;justify-content:center;min-height:190px}
+  .viz-blue{background:linear-gradient(135deg,#e0f2fe,#f0f9ff)}
+  .viz-green{background:linear-gradient(135deg,#d1fae5,#ecfdf5)}
+  .viz-violet{background:linear-gradient(135deg,#ede9fe,#f5f3ff)}
+  .viz-amber{background:linear-gradient(135deg,#fef3c7,#fffbeb)}
+  .viz-slate{background:linear-gradient(135deg,#e2e8f0,#f8fafc)}
+  .flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .node{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:7px 11px;font-size:13.5px;font-weight:600;white-space:nowrap}
+  .node.hot{border-color:var(--accent-bright);color:var(--accent)}
+  .node.ok{border-color:var(--green);color:var(--green)}
+  .arrow{color:var(--faint);font-weight:700}
+  .viz-note{color:var(--muted);font-size:13.5px;margin-top:12px}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:72px;margin:8px 0}
+  .bar{flex:1;background:linear-gradient(180deg,var(--accent-bright),#1d4ed8);border-radius:4px 4px 0 0;min-height:8px}
+  .bar.neg{background:linear-gradient(180deg,#f87171,#b91c1c)}
+  .viz-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted);padding:5px 0;border-top:1px dashed #c3d2e2}
+  .viz-row b{color:var(--ink)}
+  .up{color:var(--green)!important} .down{color:#b91c1c!important}
+  .stream{height:12px;background:#dbe4ef;border-radius:99px;overflow:hidden;margin:10px 0 8px}
+  .stream i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--accent-bright),#10b981);border-radius:99px}
+  .work-body{padding:24px;display:flex;flex-direction:column}
+  .work-body h3{font-size:19px;letter-spacing:-.3px;margin-bottom:7px}
+  .work-body p{color:var(--muted);font-size:15px}
+  .badges{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 4px}
+  .badge{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px;border:1.5px solid var(--line);color:var(--muted);background:#fff}
+  .badge.ok{color:var(--green);border-color:#a7f3d0;background:#ecfdf5}
+  .badge.live{color:#fff;background:var(--green);border-color:var(--green)}
+  .links{margin-top:auto;padding-top:16px;display:flex;gap:18px;flex-wrap:wrap}
+  .links a{font-weight:700;font-size:15px;text-decoration:none}
   .links a:hover{text-decoration:underline}
-  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:10px}
-  .faq summary{cursor:pointer;font-weight:600;font-size:15px}
-  .faq p{color:var(--muted);font-size:14px;margin-top:8px}
-  .contact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .contact a{color:var(--accent);text-decoration:none}
-  .contact a:hover{text-decoration:underline}
-  .contact li{list-style:none;margin:7px 0;color:var(--muted)}
-  .contact b{color:var(--text);display:inline-block;min-width:92px}
-  footer{margin-top:48px;color:var(--muted);font-size:13px}
+
+  /* process */
+  .grid-process{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .step-num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#7dd3fc;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .step h3{font-size:17px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:14.5px}
+
+  /* faq */
+  .faq{max-width:760px}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px 20px;margin-bottom:11px;box-shadow:var(--shadow)}
+  .faq summary{cursor:pointer;font-weight:700;font-size:16px}
+  .faq p{color:var(--muted);font-size:15px;margin-top:9px}
+
+  /* contact band */
+  .band{background:var(--navy);border-radius:22px;padding:46px 40px;color:#e6eef7;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+  .band h2{color:#fff}
+  .band p{color:#b9cadd;font-size:16.5px;margin-top:10px;max-width:520px}
+  .band .btn-main{background:#38bdf8;color:#06202f}
+  .band .btn-main:hover{background:#7dd3fc}
+  .band .btn-ghost{background:transparent;color:#fff;border-color:#33506f}
+  .band-contact{list-style:none}
+  .band-contact li{padding:9px 0;border-bottom:1px solid #1e3a56;font-size:15.5px;color:#b9cadd}
+  .band-contact li:last-child{border-bottom:none}
+  .band-contact b{color:#fff;display:inline-block;min-width:96px}
+  .band-contact a{color:#7dd3fc;text-decoration:none;font-weight:600}
+  .band-contact a:hover{text-decoration:underline}
+  footer{padding:34px 0 44px;color:var(--faint);font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   footer a{color:var(--accent);text-decoration:none}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .grid-services{grid-template-columns:1fr 1fr}
+    .work.feature{grid-template-columns:1fr}
+    .band{grid-template-columns:1fr;padding:36px 26px}
+  }
+  @media (max-width:640px){
+    .nav nav{display:none}
+    .hero{padding:42px 0 44px}
+    section{padding:42px 0}
+    .grid-services,.grid-work,.grid-process{grid-template-columns:1fr}
+    .cta-row .btn{flex:1;justify-content:center}
+    .proof-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .stat b{font-size:20px}
+    .stat span{font-size:12.5px}
+    .viz{min-height:0;padding:20px}
+    .work-body{padding:20px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="avatar">PP</div>
-  <h1>Websites, bots &amp; automation — <span class="hl">shipped in days, not weeks.</span></h1>
-  <p class="tag">I'm Prabowo, a freelance developer in Singapore. Small, focused builds with a fixed price agreed up front — and you talk directly to the person doing the work. No agency layers, no hourly-meter anxiety.</p>
-  <div class="cta">
-    <a class="btn btn-main" href="https://t.me/subquery">Message me on Telegram</a>
-    <a class="btn btn-ghost" href="#work">See the work ↓</a>
-  </div>
-  <div class="pills">
-    <span class="pill"><b>68</b> automated tests passing across public repos</span>
-    <span class="pill"><b>Live demo</b> you can click below</span>
-    <span class="pill">Fixed price · crypto or bank transfer</span>
-  </div>
 
-  <h2>What I can build for you</h2>
-  <p class="sub">Concrete deliverables, honest timelines. If your job is bigger, we split it into milestones so neither side carries all the risk.</p>
-  <div class="grid">
-    <div class="card">
-      <h3>🌐 Websites &amp; dashboards</h3>
-      <p>A site that loads fast and looks right on phones — not a bloated template.</p>
-      <ul>
-        <li>Landing page or small business site, up to ~6 pages</li>
-        <li>Admin dashboard / data display with live API data</li>
-        <li>Deployed for you (GitHub Pages or your host)</li>
-      </ul>
-      <div class="price"><span class="from">From $99</span><span class="time">3–5 days</span></div>
-    </div>
-    <div class="card">
-      <h3>🤖 Telegram bots</h3>
-      <p>A bot that answers, alerts and moderates while you sleep.</p>
-      <ul>
-        <li>Inline menu + FAQ answers from a config you can edit</li>
-        <li>Alerts, broadcasts to subscribers, anti-spam filter</li>
-        <li>Runs 24/7; you keep full control of the bot token</li>
-      </ul>
-      <div class="price"><span class="from">From $79</span><span class="time">3–4 days</span></div>
-    </div>
-    <div class="card">
-      <h3>⚙️ Automation &amp; scripts</h3>
-      <p>The repetitive task eating your week, done by a script instead.</p>
-      <ul>
-        <li>API integrations, data syncing, scheduled jobs</li>
-        <li>Scraping, monitoring and alert scripts</li>
-        <li>Delivered with run instructions, not a black box</li>
-      </ul>
-      <div class="price"><span class="from">From $49</span><span class="time">2–3 days</span></div>
-    </div>
-    <div class="card">
-      <h3>⛓️ Smart contracts</h3>
-      <p>Solidity written with tests, not just code that compiles.</p>
-      <ul>
-        <li>Escrow, staking, token utilities</li>
-        <li>Test suite included — every rule proven, not promised</li>
-        <li>Plain-English summary of how funds move</li>
-      </ul>
-      <div class="price"><span class="from">From $199</span><span class="time">5–7 days</span></div>
-    </div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">PP</span>Prabowo Prabowo</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-main btn-nav" href="#contact">Start a project</a>
   </div>
+</header>
 
-  <h2 id="work">Proof, not promises</h2>
-  <p class="sub">Public code you can inspect and a demo you can click. Every test count below is from the repo itself.</p>
-  <div class="grid">
+<main class="wrap" id="top">
 
-    <div class="card">
-      <div class="chat" aria-label="Example conversation with the Telegram bot">
-        <div class="chat-head"><div class="chat-ava">TB</div><div><b>Your Community Bot</b><span>bot</span></div></div>
-        <div class="msg me">/start</div>
-        <div class="msg bot">Welcome! Pick a topic or just ask — I answer from the FAQ instantly.
-          <div class="kbd"><span>📖 Guides</span><span>💰 Prices</span><span>🆘 Support</span></div>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Freelance developer · Singapore</span>
+        <h1>Websites, bots &amp; automation — <span class="hl">shipped in days, not weeks.</span></h1>
+        <p class="lede">Small, focused builds with a fixed price agreed up front. You talk directly to the person doing the work — no agency layers, no hourly-meter anxiety.</p>
+        <div class="cta-row">
+          <a class="btn btn-main" href="https://t.me/subquery">Message me on Telegram</a>
+          <a class="btn btn-ghost" href="#work">See the proof ↓</a>
         </div>
-        <div class="msg me">how do I join the presale?</div>
-        <div class="msg bot">Presale opens Friday 14:00 UTC. Full steps here: yoursite.com/presale — never trust links from DMs.</div>
-        <div class="msg sys">⚠ spam link from a new account auto-removed</div>
-      </div>
-      <h3>Telegram Bot Starter</h3>
-      <p>The exact bot pattern above, working today: inline menu, FAQ from a JSON config you edit without touching code, subscriber broadcasts, anti-spam link filter. Pure Python, zero dependencies.</p>
-      <div class="badges"><span class="badge ok">✓ 21/21 tests passing</span><span class="badge">No dependencies</span></div>
-      <div class="links"><a href="https://github.com/prabowo-prabowo/telegram-bot-starter">View code →</a></div>
-    </div>
-
-    <div class="card">
-      <div class="viz" aria-label="Long Tail Ledger dashboard preview">
-        <div class="viz-row" style="border-top:none"><span>Solana pools screened</span><b>live CoinGecko data</b></div>
-        <div class="bars">
-          <div class="bar" style="height:35%"></div><div class="bar neg" style="height:55%"></div>
-          <div class="bar" style="height:48%"></div><div class="bar" style="height:72%"></div>
-          <div class="bar neg" style="height:40%"></div><div class="bar" style="height:88%"></div>
-          <div class="bar" style="height:64%"></div><div class="bar neg" style="height:30%"></div>
+        <div class="proof-strip">
+          <div class="stat"><b>68</b><span>tests passing in public repos</span></div>
+          <div class="stat"><b>1</b><span>live demo you can click</span></div>
+          <div class="stat"><b>2–7 days</b><span>typical delivery</span></div>
         </div>
-        <div class="viz-row"><span>Survivorship bias</span><b class="down">counted, not hidden</b></div>
-        <div class="viz-row"><span>Every decision</span><b class="up">logged &amp; auditable</b></div>
       </div>
-      <h3>Long Tail Ledger</h3>
-      <p>Solana token risk screener and survivorship-bias backtester on live CoinGecko data. Most backtesters quietly drop dead tokens and flatter the results — this one counts them.</p>
-      <div class="badges"><span class="badge live">● LIVE DEMO</span><span class="badge">Real API data</span></div>
-      <div class="links">
-        <a href="https://prabowo-prabowo.github.io/long-tail-ledger/">Open live demo →</a>
-        <a href="https://github.com/prabowo-prabowo/long-tail-ledger">Code</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="viz" aria-label="ReactiveEscrow release flow">
-        <div class="flow">
-          <span class="node">Buyer locks funds</span><span class="arrow">→</span>
-          <span class="node hot">Escrow watches chain</span><span class="arrow">→</span>
-          <span class="node ok">Condition met = auto-release</span>
+      <div>
+        <div class="phone" aria-label="Example conversation with a Telegram bot I built">
+          <div class="chat-head"><div class="chat-ava">TB</div><div><b>Your Community Bot</b><span>bot</span></div></div>
+          <div class="msg me">/start</div>
+          <div class="msg bot">Welcome! Pick a topic or just ask — I answer from the FAQ instantly.
+            <div class="kbd"><span>📖 Guides</span><span>💰 Prices</span><span>🆘 Support</span></div>
+          </div>
+          <div class="msg me">how do I join the presale?</div>
+          <div class="msg bot">Presale opens Friday 14:00 UTC. Full steps: yoursite.com/presale — never trust links from DMs.</div>
+          <div class="msg sys">⚠ spam link from a new account auto-removed</div>
         </div>
-        <p class="flow-note">No manual middleman, no "trust me" step. If the condition never fires, funds return by rule.</p>
+        <p class="phone-cap">↑ The bot pattern from my open-source starter — 21/21 tests passing</p>
       </div>
-      <h3>ReactiveEscrow</h3>
-      <p>Event-driven escrow on the Reactive Network: the contract itself reacts to on-chain events and releases funds when conditions are met.</p>
-      <div class="badges"><span class="badge ok">✓ 32/32 tests passing</span><span class="badge ok">✓ CI green</span></div>
-      <div class="links"><a href="https://github.com/prabowo-prabowo/reactive-escrow">View code →</a></div>
     </div>
+  </div>
 
-    <div class="card">
-      <div class="viz" aria-label="StreamPay per-second payment stream">
-        <div class="viz-row" style="border-top:none"><span>Streaming to recipient</span><b>0.00042 USDT / sec</b></div>
-        <div class="stream"><i></i></div>
-        <div class="viz-row"><span>Withdrawn so far</span><b class="up">anytime, no invoice</b></div>
-        <div class="viz-row"><span>Stop the stream</span><b>one transaction</b></div>
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head">
+      <span class="eyebrow">Services</span>
+      <h2>What I can build for you</h2>
+      <p>Concrete deliverables, honest timelines. Bigger job? We split it into milestones so neither side carries all the risk.</p>
+    </div>
+    <div class="grid-services">
+      <div class="svc">
+        <div class="svc-icon i-blue">🌐</div>
+        <h3>Websites &amp; dashboards</h3>
+        <p>A site that loads fast and looks right on phones — not a bloated template.</p>
+        <ul>
+          <li>Landing page or business site, ~6 pages</li>
+          <li>Dashboard with live API data</li>
+          <li>Deployed for you, ready to share</li>
+        </ul>
+        <div class="svc-foot"><span class="from"><small>FROM</small>$99</span><span class="time">3–5 days</span></div>
       </div>
-      <h3>StreamPay</h3>
-      <p>Streaming-payments prototype: pay per second instead of per invoice — salaries, subscriptions and retainers that settle continuously.</p>
-      <div class="badges"><span class="badge ok">✓ 15/15 tests passing</span></div>
-      <div class="links"><a href="https://github.com/prabowo-prabowo/streampay">View code →</a></div>
+      <div class="svc">
+        <div class="svc-icon i-green">🤖</div>
+        <h3>Telegram bots</h3>
+        <p>A bot that answers, alerts and moderates while you sleep.</p>
+        <ul>
+          <li>Inline menu + FAQ you can edit yourself</li>
+          <li>Alerts, broadcasts, anti-spam filter</li>
+          <li>Runs 24/7 — you keep the bot token</li>
+        </ul>
+        <div class="svc-foot"><span class="from"><small>FROM</small>$79</span><span class="time">3–4 days</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-icon i-amber">⚙️</div>
+        <h3>Automation &amp; scripts</h3>
+        <p>The repetitive task eating your week, done by a script instead.</p>
+        <ul>
+          <li>API integrations &amp; data syncing</li>
+          <li>Scraping, monitoring, alert scripts</li>
+          <li>Run instructions included, no black box</li>
+        </ul>
+        <div class="svc-foot"><span class="from"><small>FROM</small>$49</span><span class="time">2–3 days</span></div>
+      </div>
+      <div class="svc">
+        <div class="svc-icon i-violet">⛓️</div>
+        <h3>Smart contracts</h3>
+        <p>Solidity written with tests, not just code that compiles.</p>
+        <ul>
+          <li>Escrow, staking, token utilities</li>
+          <li>Test suite proving every fund rule</li>
+          <li>Plain-English summary of fund flows</li>
+        </ul>
+        <div class="svc-foot"><span class="from"><small>FROM</small>$199</span><span class="time">5–7 days</span></div>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <div class="viz" aria-label="TapeEscrow milestone flow">
-        <div class="flow">
-          <span class="node">Funds locked</span><span class="arrow">→</span>
-          <span class="node hot">Milestone proven</span><span class="arrow">→</span>
-          <span class="node ok">Tranche released</span>
+  <!-- WORK -->
+  <section id="work">
+    <div class="sec-head">
+      <span class="eyebrow">Selected work</span>
+      <h2>Proof, not promises</h2>
+      <p>Public code you can inspect and a demo you can click. Every test count below comes from the repo itself.</p>
+    </div>
+    <div class="grid-work">
+
+      <article class="work feature">
+        <div class="viz viz-blue" aria-label="Long Tail Ledger dashboard preview">
+          <div class="viz-row" style="border-top:none"><span>Solana pools screened</span><b>live CoinGecko data</b></div>
+          <div class="bars">
+            <div class="bar" style="height:35%"></div><div class="bar neg" style="height:55%"></div>
+            <div class="bar" style="height:48%"></div><div class="bar" style="height:72%"></div>
+            <div class="bar neg" style="height:40%"></div><div class="bar" style="height:88%"></div>
+            <div class="bar" style="height:64%"></div><div class="bar neg" style="height:30%"></div>
+          </div>
+          <div class="viz-row"><span>Survivorship bias</span><b class="down">counted, not hidden</b></div>
+          <div class="viz-row"><span>Every decision</span><b class="up">logged &amp; auditable</b></div>
         </div>
-        <p class="flow-note">Built for the OKX TapeOut hackathon: payment follows verifiable delivery, step by step.</p>
-      </div>
-      <h3>TapeEscrow</h3>
-      <p>Milestone escrow prototype — the same pattern I use for larger freelance jobs, so you never pay in full for work you haven't seen.</p>
-      <div class="badges"><span class="badge">Hackathon build</span></div>
-      <div class="links"><a href="https://github.com/prabowo-prabowo/tapeescrow">View code →</a></div>
+        <div class="work-body">
+          <h3>Long Tail Ledger</h3>
+          <p>Solana token risk screener and survivorship-bias backtester on live CoinGecko data. Most backtesters quietly drop dead tokens and flatter the results — this one counts them, and logs every decision so each call can be audited later.</p>
+          <div class="badges"><span class="badge live">● LIVE DEMO</span><span class="badge">Real API data</span></div>
+          <div class="links">
+            <a href="https://prabowo-prabowo.github.io/long-tail-ledger/">Open live demo →</a>
+            <a href="https://github.com/prabowo-prabowo/long-tail-ledger">View code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="viz viz-green" aria-label="Telegram Bot Starter features">
+          <div class="flow">
+            <span class="node">/start menu</span><span class="arrow">→</span>
+            <span class="node hot">FAQ auto-answer</span><span class="arrow">→</span>
+            <span class="node ok">Spam removed</span>
+          </div>
+          <p class="viz-note">Plus subscriber broadcasts and an anti-spam link filter. Pure Python, zero dependencies — the chat above is this exact pattern.</p>
+        </div>
+        <div class="work-body">
+          <h3>Telegram Bot Starter</h3>
+          <p>A working community bot: inline menu, FAQ answers from a JSON config you edit without touching code, broadcasts, anti-spam.</p>
+          <div class="badges"><span class="badge ok">✓ 21/21 tests passing</span><span class="badge">No dependencies</span></div>
+          <div class="links"><a href="https://github.com/prabowo-prabowo/telegram-bot-starter">View code →</a></div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="viz viz-violet" aria-label="ReactiveEscrow release flow">
+          <div class="flow">
+            <span class="node">Buyer locks funds</span><span class="arrow">→</span>
+            <span class="node hot">Escrow watches chain</span><span class="arrow">→</span>
+            <span class="node ok">Auto-release</span>
+          </div>
+          <p class="viz-note">No manual middleman. If the condition never fires, funds return by rule.</p>
+        </div>
+        <div class="work-body">
+          <h3>ReactiveEscrow</h3>
+          <p>Event-driven escrow on the Reactive Network: the contract reacts to on-chain events and releases funds when conditions are met.</p>
+          <div class="badges"><span class="badge ok">✓ 32/32 tests passing</span><span class="badge ok">✓ CI green</span></div>
+          <div class="links"><a href="https://github.com/prabowo-prabowo/reactive-escrow">View code →</a></div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="viz viz-amber" aria-label="StreamPay per-second payment stream">
+          <div class="viz-row" style="border-top:none"><span>Streaming to recipient</span><b>0.00042 USDT / sec</b></div>
+          <div class="stream"><i></i></div>
+          <div class="viz-row"><span>Withdraw</span><b class="up">anytime, no invoice</b></div>
+          <div class="viz-row"><span>Stop the stream</span><b>one transaction</b></div>
+        </div>
+        <div class="work-body">
+          <h3>StreamPay</h3>
+          <p>Streaming-payments prototype: pay per second instead of per invoice — salaries, subscriptions and retainers that settle continuously.</p>
+          <div class="badges"><span class="badge ok">✓ 15/15 tests passing</span></div>
+          <div class="links"><a href="https://github.com/prabowo-prabowo/streampay">View code →</a></div>
+        </div>
+      </article>
+
+      <article class="work">
+        <div class="viz viz-slate" aria-label="TapeEscrow milestone flow">
+          <div class="flow">
+            <span class="node">Funds locked</span><span class="arrow">→</span>
+            <span class="node hot">Milestone proven</span><span class="arrow">→</span>
+            <span class="node ok">Tranche released</span>
+          </div>
+          <p class="viz-note">Built for the OKX TapeOut hackathon: payment follows verifiable delivery, step by step.</p>
+        </div>
+        <div class="work-body">
+          <h3>TapeEscrow</h3>
+          <p>Milestone escrow prototype — the same pattern I use for larger freelance jobs, so you never pay in full for work you haven't seen.</p>
+          <div class="badges"><span class="badge">Hackathon build</span></div>
+          <div class="links"><a href="https://github.com/prabowo-prabowo/tapeescrow">View code →</a></div>
+        </div>
+      </article>
+
     </div>
+  </section>
 
-  </div>
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="sec-head">
+      <span class="eyebrow">Process</span>
+      <h2>How it works</h2>
+    </div>
+    <div class="grid-process">
+      <div class="step"><div class="step-num">1</div><h3>Tell me the job</h3><p>Send a short description of what you need. I reply with a fixed price and delivery time — usually within a day.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>I build it</h3><p>Small jobs take days, not weeks. You get progress updates and a working preview before final delivery.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>You pay on delivery</h3><p>Crypto (USDT/USDC) or bank transfer. Larger jobs split into milestones — you only pay for what's proven done.</p></div>
+    </div>
+  </section>
 
-  <h2>How it works</h2>
-  <div class="grid">
-    <div class="card"><h3>1. Tell me the job</h3><p>Send a short description of what you need. I reply with a fixed price and delivery time — usually within a day.</p></div>
-    <div class="card"><h3>2. I build it</h3><p>Small jobs take days, not weeks. You get progress updates and a working preview before final delivery.</p></div>
-    <div class="card"><h3>3. You pay on delivery</h3><p>Crypto (USDT/USDC) or bank transfer. Larger jobs split into milestones — you only pay for what's proven done.</p></div>
-  </div>
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered straight</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How do I pay?</summary>
+        <p>Crypto (USDT/USDC) or bank transfer — whichever is easier for you. Fixed price agreed before I start; for larger jobs we split into milestones and each tranche is paid on delivery of that piece. No surprise invoices.</p>
+      </details>
+      <details>
+        <summary>What if I want changes?</summary>
+        <p>Reasonable revisions to match the agreed scope are included — tell me what feels off and I fix it. Something new beyond the original scope gets quoted separately before I do it, never after.</p>
+      </details>
+      <details>
+        <summary>Who actually does the work?</summary>
+        <p>Me, directly. You message Prabowo, Prabowo builds it, Prabowo answers when something breaks. No account managers, no hand-offs to strangers.</p>
+      </details>
+      <details>
+        <summary>How do we start?</summary>
+        <p>Message me on <a href="https://t.me/subquery">Telegram (@subquery)</a> or email <a href="mailto:mybini27@gmail.com">mybini27@gmail.com</a> with two or three sentences about the job. You'll get a fixed price and a delivery date back, usually within a day. Small first job? Even better — that's how trust starts.</p>
+      </details>
+    </div>
+  </section>
 
-  <h2>Questions, answered straight</h2>
-  <div class="faq">
-    <details>
-      <summary>How do I pay?</summary>
-      <p>Crypto (USDT/USDC) or bank transfer — whichever is easier for you. Fixed price agreed before I start; for larger jobs we split into milestones and each tranche is paid on delivery of that piece. No surprise invoices.</p>
-    </details>
-    <details>
-      <summary>What if I want changes?</summary>
-      <p>Reasonable revisions to match the agreed scope are included — tell me what feels off and I fix it. If you want something new beyond the original scope, I'll quote it separately before doing it, never after.</p>
-    </details>
-    <details>
-      <summary>Who actually does the work?</summary>
-      <p>Me, directly. You message Prabowo, Prabowo builds it, Prabowo answers when something breaks. No account managers, no hand-offs to strangers.</p>
-    </details>
-    <details>
-      <summary>How do we start?</summary>
-      <p>Message me on <a href="https://t.me/subquery" style="color:var(--accent)">Telegram (@subquery)</a> or email <a href="mailto:mybini27@gmail.com" style="color:var(--accent)">mybini27@gmail.com</a> with two or three sentences about the job. You'll get a fixed price and a delivery date back, usually within a day. Small first job? Even better — that's how trust starts.</p>
-    </details>
-  </div>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="band">
+      <div>
+        <h2>Got a small job that needs shipping?</h2>
+        <p>Two or three sentences about what you need is enough. You'll get a fixed price and a delivery date back — usually within a day.</p>
+        <div class="cta-row" style="margin-top:24px">
+          <a class="btn btn-main" href="https://t.me/subquery">Message on Telegram</a>
+          <a class="btn btn-ghost" href="mailto:mybini27@gmail.com">Email me</a>
+        </div>
+      </div>
+      <ul class="band-contact">
+        <li><b>Telegram</b> <a href="https://t.me/subquery">@subquery</a> · fastest</li>
+        <li><b>Email</b> <a href="mailto:mybini27@gmail.com">mybini27@gmail.com</a></li>
+        <li><b>Discord</b> clarx1</li>
+        <li><b>GitHub</b> <a href="https://github.com/prabowo-prabowo">github.com/prabowo-prabowo</a></li>
+      </ul>
+    </div>
+  </section>
 
-  <h2>Contact</h2>
-  <div class="contact">
-    <ul>
-      <li><b>Telegram</b> <a href="https://t.me/subquery">@subquery</a> — fastest reply</li>
-      <li><b>Email</b> <a href="mailto:mybini27@gmail.com">mybini27@gmail.com</a></li>
-      <li><b>Discord</b> clarx1</li>
-      <li><b>GitHub</b> <a href="https://github.com/prabowo-prabowo">github.com/prabowo-prabowo</a></li>
-    </ul>
-  </div>
-
-  <footer>Prabowo Prabowo · Singapore · Available for freelance work · Building in public — new work lands on <a href="https://github.com/prabowo-prabowo">GitHub</a> first</footer>
-</div>
+  <footer>
+    <span>Prabowo Prabowo · Singapore · Available for freelance work</span>
+    <span>Building in public — new work lands on <a href="https://github.com/prabowo-prabowo">GitHub</a> first</span>
+  </footer>
+</main>
 </body>
 </html>
